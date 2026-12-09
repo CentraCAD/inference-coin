@@ -11,8 +11,9 @@ scripts and networking are Bitcoin's, unchanged.
 | Work function | `src/proofofcompute.{h,cpp}`: one mining attempt (ticket) = one deterministic inference run of TinyLM-0, an integer-only transformer. `ticket = SHA256d(header_hash ‖ SHA256(output))` must be ≤ target. |
 | Reference implementation | `test/functional/test_framework/proofofcompute.py`, an independent Python version; unit tests pin both to the same outputs. |
 | Regtest | Fully working: mine, send, and validate blocks; headers whose plain hash meets the target but whose ticket does not are rejected (`high-hash`). |
-| Mainnet | Parameters rebranded (INFRC unit, port 8433, `infrc` bech32 prefix, minimum difficulty 2^23 tickets). Genesis is mined at launch, once the work function is final. |
-| Next | Proof of Served Inference: only paid customer jobs earn tickets, part of every job fee is burned, so miners cannot profit from self-generated prompts. |
+| Mainnet | Parameters rebranded (INFRC unit, port 8433, `infrc` bech32 prefix, minimum difficulty 2^23 tickets). A prototype genesis is mined and pinned; it is re-mined at launch once the work function is final. |
+| Unit tests | 141 of 159 suites pass. Remaining failures are Bitcoin mainnet test vectors (addresses, keys, ports, magic bytes), assumeutxo snapshot hashes and testnet4, which need regenerating for INFRC. |
+| Next | Proof of Served Inference (whitepaper v0.2): only paid customer jobs earn mining weight, part of every fee is burned, so miners cannot profit from self-generated prompts. It replaces the TinyLM-0 work function. |
 
 ## Try it
 

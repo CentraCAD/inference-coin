@@ -167,10 +167,12 @@ public:
         m_assumed_blockchain_size = 1;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreateInferenceGenesisBlock(1796774400, 0, 0x1e01ffff);
+        // Prototype genesis, mined with TinyLM-0. It is re-mined at launch, once the work
+        // function is final (see doc/inference-coin.md).
+        genesis = CreateInferenceGenesisBlock(1796774400, 195766, 0x1e01ffff);
         consensus.hashGenesisBlock = genesis.GetHash();
-        // The mainnet genesis block is mined at launch, once the work function is final
-        // (see doc/inference-coin.md). Until then mainnet cannot start; use -regtest.
+        assert(consensus.hashGenesisBlock == uint256{"2b1a5a64fe25a5e4aa33d21606c4db3005541154167bc86b805e35335e490c32"});
+        assert(genesis.hashMerkleRoot == uint256{"37735b94eacc12c4831a35f3f1cd7e6ad90ecc87aa8658efac9ad7824ff1d388"});
 
         // No DNS seeds or fixed seeds until the network launches.
         vFixedSeeds.clear();

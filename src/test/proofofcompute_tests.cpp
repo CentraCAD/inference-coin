@@ -58,7 +58,7 @@ BOOST_AUTO_TEST_CASE(ticket_differs_from_header_hash)
 
 BOOST_AUTO_TEST_CASE(genesis_blocks_satisfy_proof_of_compute)
 {
-    for (const auto chain : {ChainType::REGTEST}) {
+    for (const auto chain : {ChainType::MAIN, ChainType::REGTEST}) {
         const auto params = CreateChainParams(*m_node.args, chain);
         BOOST_CHECK(CheckProofOfCompute(params->GenesisBlock(), params->GetConsensus()));
     }
