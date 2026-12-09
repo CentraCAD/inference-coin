@@ -29,6 +29,7 @@ import time
 import unittest
 
 from test_framework.crypto.siphash import siphash256
+from test_framework.proofofcompute import ticket_int
 from test_framework.util import (
     assert_equal,
     assert_not_equal,
@@ -848,9 +849,14 @@ class CBlock(CBlockHeader):
 
         return self.get_merkle_root(hashes)
 
+    @property
+    def ticket_int(self):
+        """Proof of Compute ticket: one canonical-model inference seeded by the header hash."""
+        return ticket_int(self._serialize_header())
+
     def is_valid(self):
         target = uint256_from_compact(self.nBits)
-        if self.hash_int > target:
+        if self.ticket_int > target:
             return False
         for tx in self.vtx:
             if not tx.is_valid():
@@ -861,7 +867,7 @@ class CBlock(CBlockHeader):
 
     def solve(self):
         target = uint256_from_compact(self.nBits)
-        while self.hash_int > target:
+        while self.ticket_int > target:
             self.nNonce += 1
 
     # Calculate the block weight using witness and non-witness

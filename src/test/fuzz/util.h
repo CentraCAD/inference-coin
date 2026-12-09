@@ -14,6 +14,7 @@
 #include <key.h>
 #include <merkleblock.h>
 #include <pow.h>
+#include <proofofcompute.h>
 #include <primitives/transaction.h>
 #include <script/script.h>
 #include <serialize.h>
@@ -366,7 +367,7 @@ void ReadFromStream(FuzzedDataProvider& fuzzed_data_provider, Stream& stream) no
 
 inline void FinalizeHeader(CBlockHeader& header, const ChainstateManager& chainman)
 {
-    while (!CheckProofOfWork(header.GetHash(), header.nBits, chainman.GetParams().GetConsensus())) {
+    while (!CheckProofOfCompute(header, chainman.GetParams().GetConsensus())) {
         ++(header.nNonce);
     }
 }

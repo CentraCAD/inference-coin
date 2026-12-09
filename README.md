@@ -1,3 +1,12 @@
+Inference Coin (INFRC)
+======================
+
+**Bitcoin, secured by useful AI inference instead of wasted hashing.**
+This repository is a fork of Bitcoin Core v32.1. See [doc/inference-coin.md](doc/inference-coin.md)
+for what has changed and the current status. The upstream Bitcoin Core README follows.
+
+---
+
 Bitcoin Core integration/staging tree
 =====================================
 

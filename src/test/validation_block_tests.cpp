@@ -10,6 +10,7 @@
 #include <interfaces/mining.h>
 #include <node/blockstorage.h>
 #include <pow.h>
+#include <proofofcompute.h>
 #include <primitives/block.h>
 #include <primitives/transaction.h>
 #include <random.h>
@@ -114,7 +115,7 @@ std::shared_ptr<CBlock> MinerTestingSetup::FinalizeBlock(std::shared_ptr<CBlock>
 
     pblock->hashMerkleRoot = BlockMerkleRoot(*pblock);
 
-    while (!CheckProofOfWork(pblock->GetHash(), pblock->nBits, Params().GetConsensus())) {
+    while (!CheckProofOfCompute(*pblock, Params().GetConsensus())) {
         ++(pblock->nNonce);
     }
 
